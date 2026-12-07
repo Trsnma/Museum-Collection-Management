@@ -41,6 +41,7 @@ void tampilMenu() {
     cout << "12. Isi data contoh" << endl;
     cout << "13. Operasi lanjutan museum (First / Last / After)" << endl;
     cout << "14. Operasi lanjutan koleksi (First / Last / After)" << endl;
+    cout << "15. Urutkan koleksi sebuah museum berdasarkan nama" << endl;
     cout << " 0. Keluar" << endl;
     cout << "Pilih menu : ";
 }
@@ -304,6 +305,15 @@ int main() {
 
         } else if (pilihan == 14) {
             menuLanjutanKoleksi(L);
+
+        } else if (pilihan == 15) {
+            cout << "Nama museum : ";
+            getline(cin, nama);
+            p = findMuseum(L, nama);
+            sortKoleksi(p);
+            if (p != nullptr) {
+                printKoleksi(p);
+            }
 
         } else if (pilihan == 0) {
             cout << "Terima kasih." << endl;

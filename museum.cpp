@@ -547,6 +547,32 @@ void cariKategori(ListMuseum L, string kategori){
     };
 };
 
+void sortKoleksi(address p){
+    addressKoleksi q, r;
+    infotypeKoleksi temp;
+    bool tukar;
+    if (p == NULL) {
+        cout << "Museum tidak ditemukan." << endl;
+    } else if (isEmptyKoleksi(p)) {
+        cout << "Museum " << p->info.nama << " belum memiliki koleksi. Tidak ada yang diurutkan." << endl;
+    } else {
+        do {
+            tukar = false;
+            q = p->firstkoleksi;
+            while (q->next != NULL) {
+                r = q->next;
+                if (q->info.nama > r->info.nama) {
+                    temp = q->info;
+                    q->info = r->info;
+                    r->info = temp;
+                    tukar = true;
+                };
+                q = q->next;
+            };
+        } while (tukar);
+        cout << "Koleksi " << p->info.nama << " berhasil diurutkan berdasarkan nama." << endl;
+    };
+};
 
 void deleteAllKategori(address p){
     addressKoleksi q;
