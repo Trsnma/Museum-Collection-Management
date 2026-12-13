@@ -53,7 +53,7 @@ void createListMuseum(ListMuseum &L);
 // Museum
 address createMuseum(string nama, string kota, int tahun_berdiri);
 void dealokasiMuseum(address p);
-bool cekMuseum(ListMuseum L, address p);
+bool cariMuseum(ListMuseum L, address p);
 
 void insertFirstMuseum(ListMuseum &L, address p);
 void insertLastMuseum(ListMuseum &L, address p);
@@ -92,7 +92,6 @@ void printAll(ListMuseum L);
 // fiture tambahan
 int countKoleksi(address p);
 void cariKategori(ListMuseum L, string kategori);
-void sortKoleksi(address p);
 void deleteAllKategori(address p);
 void deleteAll(ListMuseum &L);
 void sortMuseumByJumlahKoleksi(ListMuseum &L, bool ascending);
