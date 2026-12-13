@@ -592,3 +592,111 @@ void deleteAll(ListMuseum &L){
     };
     L.last = NULL;
 };
+
+void sortMuseumByJumlahKoleksi(ListMuseum &L, bool ascending){
+    address p, r;
+    infotypeMuseum tempInfo;
+    addressKoleksi tempKoleksi;
+    bool tukar, perluTukar;
+    if (isEmptyMuseum(L)) {
+        cout << "List museum masih kosong." << endl;
+    } else {
+        do {
+            tukar = false;
+            p = L.first;
+            while (p->next != nullptr) {
+                r = p->next;
+                if (ascending) {
+                    perluTukar = countKoleksi(p) > countKoleksi(r);
+                } else {
+                    perluTukar = countKoleksi(p) < countKoleksi(r);
+                }
+                if (perluTukar) {
+                    tempInfo = p->info;
+                    p->info = r->info;
+                    r->info = tempInfo;
+                    tempKoleksi = p->firstkoleksi;
+                    p->firstkoleksi = r->firstkoleksi;
+                    r->firstkoleksi = tempKoleksi;
+                    tukar = true;
+                };
+                p = p->next;
+            };
+        } while (tukar);
+        cout << "Museum berhasil diurutkan berdasarkan jumlah koleksi ("
+             << (ascending ? "ascending" : "descending") << ")." << endl;
+    };
+};
+
+// Tampilan bantu
+void tampilDaftarNamaMuseum(ListMuseum L) {
+    address p = L.first;
+    int i = 1;
+    cout << "--- Daftar museum yang sudah ada ---" << endl;
+    if (p == nullptr) {
+        cout << "(belum ada museum)" << endl;
+    }
+    while (p != nullptr) {
+        cout << i << ". " << p->info.nama << endl;
+        p = p->next;
+        i++;
+    }
+    cout << "------------------------------------" << endl;
+}
+
+void tampilDaftarKategori(ListMuseum L) {
+    string daftar[100];
+    int jumlah = 0;
+    address p = L.first;
+    addressKoleksi q;
+    int i, j;
+    bool ada;
+
+    while (p != nullptr) {
+        q = p->firstkoleksi;
+        while (q != nullptr && jumlah < 100) {
+            ada = false;
+            for (j = 0; j < jumlah; j++) {
+                if (daftar[j] == q->info.kategori) {
+                    ada = true;
+                }
+            }
+            if (!ada) {
+                daftar[jumlah] = q->info.kategori;
+                jumlah++;
+            }
+            q = q->next;
+        }
+        p = p->next;
+    }
+
+    cout << "--- Kategori yang tersedia ---" << endl;
+    if (jumlah == 0) {
+        cout << "(belum ada koleksi)" << endl;
+    }
+    for (i = 0; i < jumlah; i++) {
+        cout << i + 1 << ". " << daftar[i] << endl;
+    }
+    cout << "------------------------------" << endl;
+}
+
+// Data contoh
+void isiDataContoh(ListMuseum &L) {
+    address p;
+
+    insertMuseum(L, createMuseum("Museum Nasional", "Jakarta", 1778));
+    insertMuseum(L, createMuseum("Museum Geologi", "Bandung", 1929));
+    insertMuseum(L, createMuseum("Museum Sonobudoyo", "Yogyakarta", 1935));
+
+    p = findMuseum(L, "Museum Nasional");
+    insertKoleksi(p, createKoleksi("Arca Ganesha", 1300, "Arkeologi", "Baik"));
+    insertKoleksi(p, createKoleksi("Prasasti Kedukan Bukit", 682, "Prasasti", "Rusak Ringan"));
+    insertKoleksi(p, createKoleksi("Keris Pusaka", 1700, "Etnografi", "Baik"));
+
+    p = findMuseum(L, "Museum Geologi");
+    insertKoleksi(p, createKoleksi("Fosil Stegodon", 1950, "Paleontologi", "Rusak Berat"));
+    insertKoleksi(p, createKoleksi("Batuan Vulkanik", 1980, "Geologi", "Baik"));
+
+    p = findMuseum(L, "Museum Sonobudoyo");
+    insertKoleksi(p, createKoleksi("Wayang Kulit", 1900, "Etnografi", "Baik"));
+}

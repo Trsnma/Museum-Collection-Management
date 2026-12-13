@@ -95,5 +95,11 @@ void cariKategori(ListMuseum L, string kategori);
 void sortKoleksi(address p);
 void deleteAllKategori(address p);
 void deleteAll(ListMuseum &L);
+void sortMuseumByJumlahKoleksi(ListMuseum &L, bool ascending);
+
+// Tampilan bantu & data contoh
+void tampilDaftarNamaMuseum(ListMuseum L);
+void tampilDaftarKategori(ListMuseum L);
+void isiDataContoh(ListMuseum &L);
 
 #endif

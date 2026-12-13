@@ -4,45 +4,35 @@
 
 using namespace std;
 
-void isiDataContoh(ListMuseum &L) {
-    address p;
-
-    insertMuseum(L, createMuseum("Museum Nasional", "Jakarta", 1778));
-    insertMuseum(L, createMuseum("Museum Geologi", "Bandung", 1929));
-    insertMuseum(L, createMuseum("Museum Sonobudoyo", "Yogyakarta", 1935));
-
-    p = findMuseum(L, "Museum Nasional");
-    insertKoleksi(p, createKoleksi("Arca Ganesha", 1300, "Arkeologi", "Baik"));
-    insertKoleksi(p, createKoleksi("Prasasti Kedukan Bukit", 682, "Prasasti", "Rusak Ringan"));
-    insertKoleksi(p, createKoleksi("Keris Pusaka", 1700, "Etnografi", "Baik"));
-
-    p = findMuseum(L, "Museum Geologi");
-    insertKoleksi(p, createKoleksi("Fosil Stegodon", 1950, "Paleontologi", "Rusak Berat"));
-    insertKoleksi(p, createKoleksi("Batuan Vulkanik", 1980, "Geologi", "Baik"));
-
-    p = findMuseum(L, "Museum Sonobudoyo");
-    insertKoleksi(p, createKoleksi("Wayang Kulit", 1900, "Etnografi", "Baik"));
-}
-
 void tampilMenu() {
     cout << endl;
-    cout << "===== MUSEUM COLLECTION MANAGEMENT =====" << endl;
+    cout << "======================================" << endl;
+    cout << "   MUSEUM COLLECTION MANAGEMENT" << endl;
+    cout << "======================================" << endl;
+    cout << "[ MUSEUM ]" << endl;
     cout << " 1. Tambah museum" << endl;
-    cout << " 2. Cari museum" << endl;
-    cout << " 3. Tampilkan semua museum" << endl;
+    cout << " 2. Tampilkan semua museum" << endl;
+    cout << " 3. Cari museum" << endl;
     cout << " 4. Hapus museum" << endl;
-    cout << " 5. Tambah koleksi ke museum" << endl;
-    cout << " 6. Cari koleksi pada museum" << endl;
+    cout << " 5. Operasi lanjutan museum (First / Last / After)" << endl;
+    cout << "======================================" << endl;
+    cout << "[ KOLEKSI ]" << endl;
+    cout << " 6. Tambah koleksi ke museum" << endl;
     cout << " 7. Tampilkan koleksi sebuah museum" << endl;
-    cout << " 8. Hapus koleksi dari museum" << endl;
-    cout << " 9. Tampilkan seluruh data (printAll)" << endl;
-    cout << "10. Jumlah koleksi sebuah museum" << endl;
-    cout << "11. Cari koleksi berdasarkan kategori" << endl;
-    cout << "12. Isi data contoh" << endl;
-    cout << "13. Operasi lanjutan museum (First / Last / After)" << endl;
-    cout << "14. Operasi lanjutan koleksi (First / Last / After)" << endl;
-    cout << "15. Urutkan koleksi sebuah museum berdasarkan nama" << endl;
+    cout << " 8. Cari koleksi pada museum" << endl;
+    cout << " 9. Hapus koleksi dari museum" << endl;
+    cout << "10. Operasi lanjutan koleksi (First / Last / After)" << endl;
+    cout << "======================================" << endl;
+    cout << "[ LAPORAN & PENCARIAN ]" << endl;
+    cout << "11. Tampilkan seluruh data (printAll)" << endl;
+    cout << "12. Jumlah koleksi sebuah museum" << endl;
+    cout << "13. Cari koleksi berdasarkan kategori" << endl;
+    cout << "14. Urutkan museum berdasarkan jumlah koleksi" << endl;
+    cout << "======================================" << endl;
+    cout << "[ LAINNYA ]" << endl;
+    cout << "15. Isi data contoh" << endl;
     cout << " 0. Keluar" << endl;
+    cout << "======================================" << endl;
     cout << "Pilih menu : ";
 }
 
@@ -174,7 +164,7 @@ int main() {
     address p;
     addressKoleksi q;
     string nama, kota, kategori, kondisi;
-    int tahun, pilihan;
+    int tahun, pilihan, pilihUrut;
 
     createListMuseum(L);
 
@@ -185,17 +175,22 @@ int main() {
         cout << endl;
 
         if (pilihan == 1) {
-            cout << "Nama museum   : ";
+            tampilDaftarNamaMuseum(L);
+            cout << "Nama museum baru (ketik 0 untuk batal) : ";
             getline(cin, nama);
-            cout << "Kota          : ";
-            getline(cin, kota);
-            cout << "Tahun berdiri : ";
-            cin >> tahun;
-            cin.ignore();
-            p = createMuseum(nama, kota, tahun);
-            insertMuseum(L, p);
+            if (nama == "0") {
+                cout << "Penambahan museum dibatalkan." << endl;
+            } else {
+                cout << "Kota          : ";
+                getline(cin, kota);
+                cout << "Tahun berdiri : ";
+                cin >> tahun;
+                cin.ignore();
+                p = createMuseum(nama, kota, tahun);
+                insertMuseum(L, p);
+            }
 
-        } else if (pilihan == 2) {
+        } else if (pilihan == 3) {
             cout << "Nama museum yang dicari : ";
             getline(cin, nama);
             if (isEmptyMuseum(L)) {
@@ -211,35 +206,51 @@ int main() {
                 }
             }
 
-        } else if (pilihan == 3) {
+        } else if (pilihan == 2) {
             printMuseum(L);
 
         } else if (pilihan == 4) {
-            cout << "Nama museum yang dihapus : ";
+            tampilDaftarNamaMuseum(L);
+            cout << "Nama museum yang dihapus (ketik 0 untuk batal) : ";
             getline(cin, nama);
-            deleteMuseum(L, nama);
-
-        } else if (pilihan == 5) {
-            cout << "Nama museum tujuan : ";
-            getline(cin, nama);
-            p = findMuseum(L, nama);
-            if (p == nullptr) {
-                cout << "Museum tidak ditemukan." << endl;
+            if (nama == "0") {
+                cout << "Penghapusan museum dibatalkan." << endl;
             } else {
-                cout << "Nama koleksi  : ";
-                getline(cin, nama);
-                cout << "Tahun koleksi : ";
-                cin >> tahun;
-                cin.ignore();
-                cout << "Kategori      : ";
-                getline(cin, kategori);
-                cout << "Kondisi (Baik / Rusak Ringan / Rusak Berat) : ";
-                getline(cin, kondisi);
-                q = createKoleksi(nama, tahun, kategori, kondisi);
-                insertKoleksi(p, q);
+                deleteMuseum(L, nama);
             }
 
         } else if (pilihan == 6) {
+            tampilDaftarNamaMuseum(L);
+            cout << "Nama museum tujuan (ketik 0 untuk batal) : ";
+            getline(cin, nama);
+            if (nama == "0") {
+                cout << "Penambahan koleksi dibatalkan." << endl;
+            } else {
+                p = findMuseum(L, nama);
+                if (p == nullptr) {
+                    cout << "Museum tidak ditemukan." << endl;
+                } else {
+                    cout << "Koleksi yang sudah ada di " << p->info.nama << " :" << endl;
+                    printKoleksi(p);
+                    cout << "Nama koleksi baru (ketik 0 untuk batal) : ";
+                    getline(cin, nama);
+                    if (nama == "0") {
+                        cout << "Penambahan koleksi dibatalkan." << endl;
+                    } else {
+                        cout << "Tahun koleksi : ";
+                        cin >> tahun;
+                        cin.ignore();
+                        cout << "Kategori      : ";
+                        getline(cin, kategori);
+                        cout << "Kondisi (Baik / Rusak Ringan / Rusak Berat) : ";
+                        getline(cin, kondisi);
+                        q = createKoleksi(nama, tahun, kategori, kondisi);
+                        insertKoleksi(p, q);
+                    }
+                }
+            }
+
+        } else if (pilihan == 8) {
             cout << "Nama museum : ";
             getline(cin, nama);
             p = findMuseum(L, nama);
@@ -261,58 +272,92 @@ int main() {
             }
 
         } else if (pilihan == 7) {
-            cout << "Nama museum : ";
+            tampilDaftarNamaMuseum(L);
+            cout << "Nama museum (ketik 0 untuk batal) : ";
             getline(cin, nama);
-            p = findMuseum(L, nama);
-            printKoleksi(p);
-
-        } else if (pilihan == 8) {
-            cout << "Nama museum : ";
-            getline(cin, nama);
-            p = findMuseum(L, nama);
-            if (p == nullptr) {
-                cout << "Museum tidak ditemukan." << endl;
+            if (nama == "0") {
+                cout << "Dibatalkan." << endl;
             } else {
-                cout << "Nama koleksi yang dihapus : ";
-                getline(cin, nama);
-                deleteKoleksi(p, nama);
+                p = findMuseum(L, nama);
+                printKoleksi(p);
             }
 
         } else if (pilihan == 9) {
-            printAll(L);
-
-        } else if (pilihan == 10) {
-            cout << "Nama museum : ";
+            tampilDaftarNamaMuseum(L);
+            cout << "Nama museum (ketik 0 untuk batal) : ";
             getline(cin, nama);
-            p = findMuseum(L, nama);
-            if (p == nullptr) {
-                cout << "Museum tidak ditemukan." << endl;
+            if (nama == "0") {
+                cout << "Penghapusan koleksi dibatalkan." << endl;
             } else {
-                cout << p->info.nama << " memiliki " << countKoleksi(p)
-                     << " koleksi." << endl;
+                p = findMuseum(L, nama);
+                if (p == nullptr) {
+                    cout << "Museum tidak ditemukan." << endl;
+                } else {
+                    cout << "Koleksi di " << p->info.nama << " :" << endl;
+                    printKoleksi(p);
+                    cout << "Nama koleksi yang dihapus (ketik 0 untuk batal) : ";
+                    getline(cin, nama);
+                    if (nama == "0") {
+                        cout << "Penghapusan koleksi dibatalkan." << endl;
+                    } else {
+                        deleteKoleksi(p, nama);
+                    }
+                }
             }
 
         } else if (pilihan == 11) {
-            cout << "Kategori : ";
-            getline(cin, kategori);
-            cariKategori(L, kategori);
+            printAll(L);
 
         } else if (pilihan == 12) {
-            isiDataContoh(L);
+            tampilDaftarNamaMuseum(L);
+            cout << "Nama museum (ketik 0 untuk batal) : ";
+            getline(cin, nama);
+            if (nama == "0") {
+                cout << "Dibatalkan." << endl;
+            } else {
+                p = findMuseum(L, nama);
+                if (p == nullptr) {
+                    cout << "Museum tidak ditemukan." << endl;
+                } else {
+                    cout << p->info.nama << " memiliki " << countKoleksi(p)
+                         << " koleksi." << endl;
+                }
+            }
 
         } else if (pilihan == 13) {
-            menuLanjutanMuseum(L);
-
-        } else if (pilihan == 14) {
-            menuLanjutanKoleksi(L);
+            tampilDaftarKategori(L);
+            cout << "Kategori (ketik 0 untuk batal) : ";
+            getline(cin, kategori);
+            if (kategori == "0") {
+                cout << "Dibatalkan." << endl;
+            } else {
+                cariKategori(L, kategori);
+            }
 
         } else if (pilihan == 15) {
-            cout << "Nama museum : ";
-            getline(cin, nama);
-            p = findMuseum(L, nama);
-            sortKoleksi(p);
-            if (p != nullptr) {
-                printKoleksi(p);
+            isiDataContoh(L);
+
+        } else if (pilihan == 5) {
+            menuLanjutanMuseum(L);
+
+        } else if (pilihan == 10) {
+            menuLanjutanKoleksi(L);
+
+        } else if (pilihan == 14) {
+            cout << "Urutkan museum berdasarkan jumlah koleksi" << endl;
+            cout << "1. Ascending  (sedikit -> banyak)" << endl;
+            cout << "2. Descending (banyak -> sedikit)" << endl;
+            cout << "0. Batal" << endl;
+            cout << "Pilih : ";
+            cin >> pilihUrut;
+            cin.ignore();
+            if (pilihUrut == 1 || pilihUrut == 2) {
+                sortMuseumByJumlahKoleksi(L, pilihUrut == 1);
+                printMuseum(L);
+            } else if (pilihUrut == 0) {
+                cout << "Dibatalkan." << endl;
+            } else {
+                cout << "Pilihan tidak valid." << endl;
             }
 
         } else if (pilihan == 0) {
