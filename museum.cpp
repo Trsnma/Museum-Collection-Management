@@ -657,19 +657,19 @@ void tampilDaftarKategori(ListMuseum L) {
 void isiDataContoh(ListMuseum &L) {
     address p;
 
-    insertMuseum(L, createMuseum("Museum Nasional", "Jakarta", 1778));
-    insertMuseum(L, createMuseum("Museum Geologi", "Bandung", 1929));
-    insertMuseum(L, createMuseum("Museum Sonobudoyo", "Yogyakarta", 1935));
+    insertMuseum(L, createMuseum("Museum_Nasional", "Jakarta", 1778));
+    insertMuseum(L, createMuseum("Museum_Geologi", "Bandung", 1929));
+    insertMuseum(L, createMuseum("Museum_Sonobudoyo", "Yogyakarta", 1935));
 
-    p = findMuseum(L, "Museum Nasional");
-    insertKoleksi(p, createKoleksi("Arca Ganesha", 1300, "Arkeologi", "Baik"));
-    insertKoleksi(p, createKoleksi("Prasasti Kedukan Bukit", 682, "Prasasti", "Rusak Ringan"));
-    insertKoleksi(p, createKoleksi("Keris Pusaka", 1700, "Etnografi", "Baik"));
+    p = findMuseum(L, "Museum_Nasional");
+    insertKoleksi(p, createKoleksi("Arca_Ganesha", 1300, "Arkeologi", "Baik"));
+    insertKoleksi(p, createKoleksi("Prasasti_Kedukan_Bukit", 682, "Prasasti", "Rusak_Ringan"));
+    insertKoleksi(p, createKoleksi("Keris_Pusaka", 1700, "Etnografi", "Baik"));
 
-    p = findMuseum(L, "Museum Geologi");
-    insertKoleksi(p, createKoleksi("Fosil Stegodon", 1950, "Paleontologi", "Rusak Berat"));
-    insertKoleksi(p, createKoleksi("Batuan Vulkanik", 1980, "Geologi", "Baik"));
+    p = findMuseum(L, "Museum_Geologi");
+    insertKoleksi(p, createKoleksi("Fosil_Stegodon", 1950, "Paleontologi", "Rusak_Berat"));
+    insertKoleksi(p, createKoleksi("Batuan_Vulkanik", 1980, "Geologi", "Baik"));
 
-    p = findMuseum(L, "Museum Sonobudoyo");
-    insertKoleksi(p, createKoleksi("Wayang Kulit", 1900, "Etnografi", "Baik"));
+    p = findMuseum(L, "Museum_Sonobudoyo");
+    insertKoleksi(p, createKoleksi("Wayang_Kulit", 1900, "Etnografi", "Baik"));
 }

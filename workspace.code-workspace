@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"window.zoomLevel": 0.5,
+		"workbench.colorTheme": "Noctis Minimus",
+		"workbench.iconTheme": "vscode-icons"
+	}
+}
