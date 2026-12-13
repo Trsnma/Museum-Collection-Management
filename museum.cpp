@@ -27,7 +27,7 @@ address createMuseum(string nama, string kota, int tahun_berdiri){
 };
 
 void dealokasiMuseum(address p){
-    deleteAllKategori(p);
+    deleteAllKoleksi(p);
     delete p;
 };
 
@@ -547,7 +547,7 @@ void cariKategori(ListMuseum L, string kategori){
     };
 };
 
-void deleteAllKategori(address p){
+void deleteAllKoleksi(address p){
     addressKoleksi q;
     while (p->firstkoleksi != NULL) {
         q = p->firstkoleksi;
@@ -556,7 +556,7 @@ void deleteAllKategori(address p){
     };
 };
 
-void deleteAll(ListMuseum &L){
+void deleteAllMuseum(ListMuseum &L){
     address p;
     while (L.first != NULL) {
         p = L.first;

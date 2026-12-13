@@ -92,8 +92,8 @@ void printAll(ListMuseum L);
 // fiture tambahan
 int countKoleksi(address p);
 void cariKategori(ListMuseum L, string kategori);
-void deleteAllKategori(address p);
-void deleteAll(ListMuseum &L);
+void deleteAllKoleksi(address p);
+void deleteAllMuseum(ListMuseum &L);
 void sortMuseumByJumlahKoleksi(ListMuseum &L, bool ascending);
 
 // Tampilan bantu & data contoh
